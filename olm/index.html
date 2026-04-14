@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Learning Module Documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Online Learning Module</h2>
+      <ul>
+        <li><a href="index.html">Documentation</a></li>
+        <li><a href="content-architecture.html">Content Architecture</a></li>
+        <li><a href="authentication-roles.html">Authentication and Roles</a></li>
+        <li><a href="installation-guide.html">Installation Guide</a></li>
+      </ul>
+      <h2>Other Systems</h2>
+      <ul>
+        <li><a href="../cif/index.html">CIF Migrated Website</a></li>
+        <li><a href="../pmt/index.html">Project Management Tool</a></li>
+        <li><a href="../index.html">Portal Home</a></li>
+      </ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs">Online Learning Module Documentation</div>
+      <div class="hero">
+        <h1>Online Learning Module Documentation</h1>
+        <p>Section-by-section technical and user documentation for the CIF Online Learning Module based on the provided TeX source.</p>
+      </div>
+
+      <section class="section">
+        <h2>1. Purpose, Scope, and Audience</h2>
+        <p>The Online Learning Module is a Drupal-based educational platform for course publishing, discovery, and learning access. This documentation covers architecture, content operations, authentication/roles, installation, administration, user operations, maintenance, and troubleshooting.</p>
+      </section>
+
+      <section class="section">
+        <h2>2. Technology Stack</h2>
+        <table>
+          <tr><th>Layer</th><th>Technology</th><th>Version</th></tr>
+          <tr><td>CMS</td><td>Drupal</td><td>10.6</td></tr>
+          <tr><td>Language</td><td>PHP</td><td>8.3+</td></tr>
+          <tr><td>Dependency Mgmt</td><td>Composer</td><td>2.x</td></tr>
+          <tr><td>DB</td><td>MySQL/MariaDB</td><td>5.7+/10.3+</td></tr>
+          <tr><td>Theme</td><td>Bootstrap 5 module</td><td>4.0</td></tr>
+          <tr><td>CLI</td><td>Drush</td><td>13.7</td></tr>
+          <tr><td>PDF</td><td>dompdf</td><td>3.1</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>3. Contributed Modules</h2>
+        <table>
+          <tr><th>Module</th><th>Version</th><th>Purpose</th></tr>
+          <tr><td>admin_toolbar</td><td>^3.6</td><td>Admin UX</td></tr>
+          <tr><td>bootstrap5</td><td>^4.0</td><td>Theme foundation</td></tr>
+          <tr><td>easy_breadcrumb</td><td>^2.0</td><td>Breadcrumb generation</td></tr>
+          <tr><td>entity_reference_revisions</td><td>^1.14</td><td>Paragraph reference revisions</td></tr>
+          <tr><td>metatag</td><td>^2.2</td><td>SEO metadata</td></tr>
+          <tr><td>paragraphs</td><td>^1.20</td><td>Structured content blocks</td></tr>
+          <tr><td>pathauto</td><td>^1.14</td><td>URL aliases</td></tr>
+          <tr><td>redirect</td><td>^1.12</td><td>Redirect management</td></tr>
+          <tr><td>token</td><td>^1.17</td><td>Token support</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>4. Directory Structure</h2>
+        <table>
+          <tr><th>Path</th><th>Purpose</th></tr>
+          <tr><td><code>config/sync/</code></td><td>Config export/import source</td></tr>
+          <tr><td><code>web/modules/contrib/</code></td><td>Contrib modules installed by Composer</td></tr>
+          <tr><td><code>web/modules/custom/</code></td><td>Project-specific custom logic</td></tr>
+          <tr><td><code>web/themes/contrib/</code></td><td>Contributed theme packages</td></tr>
+          <tr><td><code>web/themes/custom/</code></td><td>Custom theme extensions</td></tr>
+          <tr><td><code>web/sites/default/</code></td><td>settings and uploaded files</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>5. Content Architecture</h2>
+        <h3>Course Content Type</h3>
+        <table>
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td>Title</td><td>Core text</td><td>Course name</td></tr>
+          <tr><td>Body</td><td>Long text</td><td>Course details/content</td></tr>
+          <tr><td><code>field_featured</code></td><td>Boolean</td><td>Featured course marker</td></tr>
+          <tr><td>Status</td><td>Boolean</td><td>Publication state</td></tr>
+          <tr><td>Paragraphs</td><td>Entity ref revisions</td><td>Structured blocks</td></tr>
+          <tr><td>Meta tags</td><td>Metatag</td><td>SEO metadata</td></tr>
+        </table>
+        <h3>Course Catalog View</h3>
+        <table>
+          <tr><th>Display</th><th>Type</th><th>Path</th><th>Behavior</th></tr>
+          <tr><td>Default</td><td>View default</td><td>-</td><td>12/page, newest first, full pager</td></tr>
+          <tr><td>Courses Page</td><td>Page</td><td><code>/courses</code></td><td>Public paginated listing</td></tr>
+          <tr><td>Featured Courses</td><td>Block</td><td>-</td><td>Up to 6 featured items</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>6. Authentication and Roles</h2>
+        <h3>Key Paths</h3>
+        <table>
+          <tr><th>Path</th><th>Purpose</th></tr>
+          <tr><td><code>/user/login</code></td><td>Login</td></tr>
+          <tr><td><code>/user/register</code></td><td>Registration</td></tr>
+          <tr><td><code>/user/password</code></td><td>Password reset request</td></tr>
+          <tr><td><code>/user/{uid}</code></td><td>User profile</td></tr>
+          <tr><td><code>/user/{uid}/edit</code></td><td>User account edit</td></tr>
+          <tr><td><code>/user/logout</code></td><td>Logout</td></tr>
+        </table>
+        <h3>Role Matrix</h3>
+        <table>
+          <tr><th>Role</th><th>Capabilities</th></tr>
+          <tr><td>Anonymous</td><td>View published public content</td></tr>
+          <tr><td>Authenticated</td><td>View content, use account/profile workflows</td></tr>
+          <tr><td>Content Editor</td><td>Create/edit/delete courses and featured status</td></tr>
+          <tr><td>Administrator</td><td>Full configuration and user/system administration</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>7. Navigation, Theme Regions, and SEO</h2>
+        <ul>
+          <li>Theme regions include header, primary/secondary menus, highlighted, help, breadcrumb, content, sidebars, footer.</li>
+          <li>Easy Breadcrumb provides auto-generated path trail context.</li>
+          <li>Pathauto creates clean aliases such as <code>/courses/[node:title]</code>.</li>
+          <li>Redirect module handles moved and canonical URL mappings.</li>
+          <li>Metatag manages SEO title, description, Open Graph, and canonical settings.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>8. PDF Generation</h2>
+        <ul>
+          <li>Library: <code>dompdf</code> converts HTML/CSS templates to PDF on server.</li>
+          <li>Use cases: completion certificates, downloadable materials, reports.</li>
+          <li>Output options: stream to browser or save to filesystem.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>9. Installation Guide</h2>
+        <table>
+          <tr><th>Step</th><th>Command</th></tr>
+          <tr><td>Clone</td><td><code>git clone &lt;repository-url&gt;</code></td></tr>
+          <tr><td>Install deps</td><td><code>composer install</code></td></tr>
+          <tr><td>Install Drupal</td><td><code>vendor/bin/drush site:install standard ...</code></td></tr>
+          <tr><td>Import config</td><td><code>vendor/bin/drush config:import -y</code></td></tr>
+          <tr><td>Enable theme</td><td><code>vendor/bin/drush theme:enable bootstrap5</code></td></tr>
+          <tr><td>Cache rebuild</td><td><code>vendor/bin/drush cache:rebuild</code></td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>10. Administrator and Editor Operations</h2>
+        <ul>
+          <li>Access admin dashboard and toolbar via authenticated admin account.</li>
+          <li>Manage courses: create/edit/delete and featured toggles.</li>
+          <li>Manage users: create accounts, assign roles, block/unblock, permissions.</li>
+          <li>Manage blocks/menus/appearance, path patterns, redirects, and metadata.</li>
+          <li>Configure moderation workflows when draft/review/publish lifecycle is needed.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>11. End User Guide Summary</h2>
+        <ul>
+          <li>Register and login via standard Drupal account paths.</li>
+          <li>Browse catalog at <code>/courses</code> and open detailed course pages.</li>
+          <li>Access featured courses from designated featured block.</li>
+          <li>Manage profile and contact through standard user/contact routes.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>12. Maintenance and Troubleshooting</h2>
+        <h3>Common Maintenance Commands</h3>
+        <table>
+          <tr><th>Command</th><th>Purpose</th></tr>
+          <tr><td><code>vendor/bin/drush cache:rebuild</code></td><td>clear caches</td></tr>
+          <tr><td><code>vendor/bin/drush updatedb -y</code></td><td>apply DB updates</td></tr>
+          <tr><td><code>vendor/bin/drush config:export -y</code></td><td>export config</td></tr>
+          <tr><td><code>vendor/bin/drush config:import -y</code></td><td>import config</td></tr>
+          <tr><td><code>vendor/bin/drush sql:dump ...</code></td><td>database backup</td></tr>
+        </table>
+        <h3>Troubleshooting Matrix</h3>
+        <table>
+          <tr><th>Issue</th><th>Action</th></tr>
+          <tr><td>Access denied</td><td>verify user roles and permissions</td></tr>
+          <tr><td>Courses missing from listing</td><td>check publish state/content type/view filters</td></tr>
+          <tr><td>Featured block empty</td><td>verify featured flag and block placement</td></tr>
+          <tr><td>Config import fails</td><td>validate sync directory and dependency conflicts</td></tr>
+          <tr><td>PDF generation fails</td><td>verify dompdf install and GD/temp permissions</td></tr>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

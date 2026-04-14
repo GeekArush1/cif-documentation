@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMT - Role and Permission Model</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Project Management Tool</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="custom-modules.html">Custom Modules</a></li>
+        <li><a href="role-permission-model.html">Role and Permission Model</a></li>
+        <li><a href="routing-reference.html">Routing Reference</a></li>
+        <li><a href="user-guide.html">User Guide</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="index.html">Project Management Tool</a> -> Role and Permission Model</div>
+      <div class="hero">
+        <h1>Role and Permission Model</h1>
+        <p>Three-layer authorization combines Drupal permissions, project-role inheritance, and project-member assignments.</p>
+      </div>
+      <section class="section">
+        <h2>Project Role Inheritance</h2>
+        <ul>
+          <li><code>project_owner</code> -> <code>project_admin</code> -> <code>project_coordinator</code> -> <code>project_member</code> -> <code>project_viewer</code></li>
+          <li>Effective permissions are computed recursively through parent roles.</li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Access Service Flow</h2>
+        <ol>
+          <li>Check super-admin bypass</li>
+          <li>Resolve project member record and active status</li>
+          <li>Resolve assigned role</li>
+          <li>Validate effective permission via inherited role permissions</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

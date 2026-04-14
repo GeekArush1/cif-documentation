@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMT - User Guide</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Project Management Tool</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="custom-modules.html">Custom Modules</a></li>
+        <li><a href="role-permission-model.html">Role and Permission Model</a></li>
+        <li><a href="routing-reference.html">Routing Reference</a></li>
+        <li><a href="user-guide.html">User Guide</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="index.html">Project Management Tool</a> -> User Guide</div>
+      <div class="hero">
+        <h1>User Guide</h1>
+        <p>Operational guidance for login, project submission, document handling, collaboration, and dashboard usage.</p>
+      </div>
+      <section class="section">
+        <h2>Common User Tasks</h2>
+        <ul>
+          <li>Register/login via <code>/dual-login</code> flows</li>
+          <li>Create projects using <code>/project/create-project</code></li>
+          <li>Upload documents through <code>/document/upload</code></li>
+          <li>Open collaboration workspace at <code>/project/{node}/collaboration</code></li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Troubleshooting Highlights</h2>
+        <ul>
+          <li>Login issues: verify credentials, email verification, and 2FA</li>
+          <li>Edit/access issues: check project role and assignment status</li>
+          <li>Upload failure: verify file format and max size (50 MB)</li>
+          <li>Confidential download restrictions apply to non-admin users</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

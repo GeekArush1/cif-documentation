@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMT - Routing Reference</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Project Management Tool</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="custom-modules.html">Custom Modules</a></li>
+        <li><a href="role-permission-model.html">Role and Permission Model</a></li>
+        <li><a href="routing-reference.html">Routing Reference</a></li>
+        <li><a href="user-guide.html">User Guide</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="index.html">Project Management Tool</a> -> Routing Reference</div>
+      <div class="hero">
+        <h1>Routing Reference</h1>
+        <p>Primary user, API, collaboration, and authentication route paths from the technical documentation.</p>
+      </div>
+      <section class="section">
+        <h2>Project and Dashboard Routes</h2>
+        <ul>
+          <li><code>/project/create-project</code>, <code>/project/{node}/edit</code>, <code>/project/{node}/approve</code></li>
+          <li><code>/projects</code>, <code>/donor-dashboard</code>, <code>/investor-dashboard</code>, <code>/me-dashboard</code></li>
+          <li><code>/project/{node}/pdf</code>, <code>/api/session/check</code></li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Collaboration and Notification Routes</h2>
+        <ul>
+          <li>Tasks/activity/files/members under <code>/project-collaboration/*</code></li>
+          <li>Notifications under <code>/notifications</code> and <code>/api/notifications/*</code></li>
+          <li>Audit and investor access at <code>/project/{node}/audit</code> and <code>/project/{node}/investor-access</code></li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Authentication Routes</h2>
+        <ul>
+          <li><code>/dual-login</code>, <code>/dual-login/register</code>, <code>/dual-login/staff-sso</code></li>
+          <li><code>/dual-login/forgot-password</code>, <code>/dual-login/reset/*</code></li>
+          <li><code>/dual-login/tfa-verify/{uid}</code>, <code>/dual-login/logout</code></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

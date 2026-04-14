@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OLM - Authentication and Roles</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Online Learning Module</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="content-architecture.html">Content Architecture</a></li>
+        <li><a href="authentication-roles.html">Authentication and Roles</a></li>
+        <li><a href="installation-guide.html">Installation Guide</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="index.html">Online Learning Module</a> -> Authentication and Roles</div>
+      <div class="hero">
+        <h1>Authentication and Roles</h1>
+        <p>Uses Drupal native authentication and role-based access control for learners, editors, and administrators.</p>
+      </div>
+      <section class="section">
+        <h2>Authentication Routes</h2>
+        <ul>
+          <li><code>/user/login</code>, <code>/user/register</code>, <code>/user/password</code></li>
+          <li>User profile/edit routes at <code>/user/{uid}</code> and <code>/user/{uid}/edit</code></li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Role Model</h2>
+        <ul>
+          <li><strong>Anonymous:</strong> view published public content</li>
+          <li><strong>Authenticated:</strong> view learning content and manage own profile</li>
+          <li><strong>Content Editor:</strong> create/edit/delete courses and mark featured</li>
+          <li><strong>Administrator:</strong> full site configuration and user management</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

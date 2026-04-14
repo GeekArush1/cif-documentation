@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Management Tool Documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Project Management Tool</h2>
+      <ul>
+        <li><a href="index.html">Documentation</a></li>
+        <li><a href="custom-modules.html">Custom Modules</a></li>
+        <li><a href="role-permission-model.html">Role and Permission Model</a></li>
+        <li><a href="routing-reference.html">Routing Reference</a></li>
+        <li><a href="user-guide.html">User Guide</a></li>
+      </ul>
+      <h2>Other Systems</h2>
+      <ul>
+        <li><a href="../cif/index.html">CIF Migrated Website</a></li>
+        <li><a href="../olm/index.html">Online Learning Module</a></li>
+        <li><a href="../index.html">Portal Home</a></li>
+      </ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs">Project Management Tool Documentation</div>
+      <div class="hero">
+        <h1>Project Management Tool Documentation</h1>
+        <p>Detailed technical and user reference for CIF Platform modules, services, roles, routing, workflows, setup, deployment, and operations.</p>
+      </div>
+
+      <section class="section">
+        <h2>1. Introduction and Overview</h2>
+        <p>The CIF Platform is a Drupal 10 application supporting structured project submission, document management, role-specific dashboards, collaboration tools, and custom authentication flows. This page consolidates technical and user documentation.</p>
+      </section>
+
+      <section class="section">
+        <h2>2. Technology Stack</h2>
+        <table>
+          <tr><th>Category</th><th>Technology</th></tr>
+          <tr><td>Backend</td><td>Drupal 10, PHP 8.1+</td></tr>
+          <tr><td>Frontend</td><td>Twig, Tailwind CSS 3, JavaScript</td></tr>
+          <tr><td>Database</td><td>MySQL/MariaDB</td></tr>
+          <tr><td>Build Tooling</td><td>npm, Tailwind CLI, PostCSS</td></tr>
+          <tr><td>CLI</td><td>Drush</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>3. Repository Structure</h2>
+        <table>
+          <tr><th>Directory</th><th>Purpose</th></tr>
+          <tr><td><code>config/sync</code></td><td>Drupal configuration export</td></tr>
+          <tr><td><code>web/modules/custom</code></td><td>Custom business modules</td></tr>
+          <tr><td><code>web/themes/custom/cif_theme</code></td><td>Custom UI/theme layer</td></tr>
+          <tr><td><code>scripts</code></td><td>Utility scripts</td></tr>
+          <tr><td><code>deployment</code></td><td>Deployment-related assets</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>4. Module Inventory</h2>
+        <table>
+          <tr><th>Module</th><th>Purpose</th></tr>
+          <tr><td><code>project_management</code></td><td>Project lifecycle, forms, dashboards, approvals</td></tr>
+          <tr><td><code>project_collaboration</code></td><td>Tasks, files, members, activity, notifications, audit</td></tr>
+          <tr><td><code>project_documents</code></td><td>Document viewing/upload/download/edit/delete, ZIP</td></tr>
+          <tr><td><code>un_dual_login</code></td><td>Login/register/verification/password/2FA flows</td></tr>
+          <tr><td><code>portfolio_overview</code></td><td>Portfolio display and overview pages</td></tr>
+          <tr><td><code>cif_map</code></td><td>Map-related presentation logic</td></tr>
+        </table>
+        <h3>Service Definitions (Key)</h3>
+        <ul>
+          <li><code>project_management.draft</code>, <code>project_management.access_control</code>, <code>project_management.screening_workflow</code></li>
+          <li><code>project_collaboration.task</code>, <code>project_collaboration.file</code>, <code>project_collaboration.notification</code>, <code>project_collaboration.audit</code></li>
+          <li><code>project_documents.zip_creator</code>, <code>project_documents.document_manager</code></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>5. Theme Layer</h2>
+        <p>Theme location: <code>web/themes/custom/cif_theme</code>.</p>
+        <h3>Key Assets</h3>
+        <ul>
+          <li>CSS: <code>global.css</code>, <code>style.css</code>, <code>projects.css</code>, <code>tailwind.css</code>, <code>tailwind-build.css</code></li>
+          <li>JS: <code>dashboard.js</code>, <code>project-node.js</code>, <code>project-tabs.js</code>, <code>theme.js</code>, <code>toast-messages.js</code></li>
+          <li>Twig: page/node/form/user templates for project workflows</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>6. Role and Permission Model</h2>
+        <h3>Project Role Entity</h3>
+        <p>Config entity <code>project_role</code> fields: id, label, description, permissions, parent role, weight, lock flag.</p>
+        <h3>Inheritance Hierarchy</h3>
+        <p><code>project_owner -> project_admin -> project_coordinator -> project_member -> project_viewer</code></p>
+        <h3>Three-layer Access Model</h3>
+        <ol>
+          <li>Drupal global permissions</li>
+          <li>Project role effective permissions with inheritance</li>
+          <li>Per-project member assignment and active status</li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <h2>7. Routing Documentation</h2>
+        <h3>Project Management Routes</h3>
+        <table>
+          <tr><th>Path</th><th>Purpose</th></tr>
+          <tr><td><code>/project/create-project</code></td><td>Project multi-step submission</td></tr>
+          <tr><td><code>/project/{node}/edit</code></td><td>Edit project</td></tr>
+          <tr><td><code>/project/{node}/approve</code></td><td>Approval/review</td></tr>
+          <tr><td><code>/project/{node}/delete-modal</code></td><td>Delete modal</td></tr>
+          <tr><td><code>/project/{node}/delete-ajax</code></td><td>Archive project</td></tr>
+          <tr><td><code>/project/{node}/unarchive-ajax</code></td><td>Restore archive</td></tr>
+          <tr><td><code>/project/{node}/permanent-delete-ajax</code></td><td>Permanent delete</td></tr>
+          <tr><td><code>/projects</code></td><td>Projects dashboard</td></tr>
+          <tr><td><code>/donor-dashboard</code></td><td>Donor dashboard</td></tr>
+          <tr><td><code>/investor-dashboard</code></td><td>Investor dashboard</td></tr>
+          <tr><td><code>/me-dashboard</code></td><td>M&amp;E dashboard</td></tr>
+          <tr><td><code>/api/session/check</code></td><td>Session API</td></tr>
+        </table>
+
+        <h3>Collaboration API Routes</h3>
+        <table>
+          <tr><th>Path</th><th>Method</th><th>Action</th></tr>
+          <tr><td><code>/project-collaboration/tasks/{pid}</code></td><td>GET/POST</td><td>List/create tasks</td></tr>
+          <tr><td><code>/project-collaboration/tasks/{pid}/{tid}</code></td><td>PATCH/DELETE</td><td>Update/delete task</td></tr>
+          <tr><td><code>/project-collaboration/activity/{pid}</code></td><td>GET/POST</td><td>List/create activity</td></tr>
+          <tr><td><code>/project-collaboration/activity/{pid}/{aid}</code></td><td>PATCH/DELETE</td><td>Update/delete activity</td></tr>
+          <tr><td><code>/project-collaboration/files/{pid}</code></td><td>GET/POST</td><td>List/upload files</td></tr>
+          <tr><td><code>/project-collaboration/files/{pid}/{fid}/download</code></td><td>GET</td><td>Download file</td></tr>
+          <tr><td><code>/project-collaboration/files/{pid}/{fid}</code></td><td>DELETE</td><td>Delete file</td></tr>
+          <tr><td><code>/project-collaboration/files/{pid}/{fid}/versions</code></td><td>GET</td><td>Version history</td></tr>
+          <tr><td><code>/project-collaboration/files/{pid}/{fid}/restore</code></td><td>POST</td><td>Restore version</td></tr>
+          <tr><td><code>/project-collaboration/members/{pid}</code></td><td>GET/POST</td><td>List/add members</td></tr>
+          <tr><td><code>/project-collaboration/members/{pid}/{uid}</code></td><td>PATCH/DELETE</td><td>Update/remove member</td></tr>
+        </table>
+
+        <h3>Notifications and Auth Routes</h3>
+        <table>
+          <tr><th>Path</th><th>Purpose</th></tr>
+          <tr><td><code>/notifications</code></td><td>Notification UI</td></tr>
+          <tr><td><code>/api/notifications</code></td><td>Notification API</td></tr>
+          <tr><td><code>/dual-login</code></td><td>Main login</td></tr>
+          <tr><td><code>/dual-login/register</code></td><td>Registration</td></tr>
+          <tr><td><code>/dual-login/verify/{uid}/{timestamp}/{hash}</code></td><td>Email verification</td></tr>
+          <tr><td><code>/dual-login/forgot-password</code></td><td>Password reset request</td></tr>
+          <tr><td><code>/dual-login/reset/{user}/{timestamp}/{hash}</code></td><td>Password reset</td></tr>
+          <tr><td><code>/dual-login/tfa-verify/{uid}</code></td><td>2FA verification</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>8. Workflows</h2>
+        <ul>
+          <li>Project submission flow: multi-step input -> draft handling -> final persistence.</li>
+          <li>Editing flow: project access check -> prefilled form -> save updated data.</li>
+          <li>Deletion flow: modal confirmation -> archive endpoint -> optional restore/permanent delete.</li>
+          <li>Collaboration flow: project-member access -> tasks/activity/files/members + notifications/audit.</li>
+          <li>Authentication flow: login/register/verify/2FA/forgot/reset.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>9. Known Risks and Consistency Notes</h2>
+        <ul>
+          <li>Potential mismatch between membership table usage and entity storage assumptions in some components.</li>
+          <li>Permission label/set divergence across services may cause inconsistent UI vs access logic.</li>
+          <li>Recursive role inheritance should remain protected from cycle creation during config changes.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>10. Setup and Commands</h2>
+        <table>
+          <tr><th>Task</th><th>Command</th></tr>
+          <tr><td>Install dependencies</td><td><code>composer install</code></td></tr>
+          <tr><td>Site install</td><td><code>./vendor/bin/drush site-install standard</code></td></tr>
+          <tr><td>Enable collaboration module</td><td><code>drush en project_collaboration -y</code></td></tr>
+          <tr><td>Rebuild cache</td><td><code>./vendor/bin/drush cache:rebuild</code></td></tr>
+          <tr><td>Run updates</td><td><code>./vendor/bin/drush updb -y</code></td></tr>
+          <tr><td>Import config</td><td><code>./vendor/bin/drush cim -y</code></td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>11. Testing and Validation</h2>
+        <h3>Scripted Tests</h3>
+        <table>
+          <tr><th>Type</th><th>Command</th></tr>
+          <tr><td>Integration</td><td><code>drush php:script modules/custom/project_collaboration/tests/integration_test.php</code></td></tr>
+          <tr><td>API</td><td><code>./modules/custom/project_collaboration/tests/api_test.sh</code></td></tr>
+        </table>
+        <h3>Manual Checklist</h3>
+        <ul>
+          <li>Submission/edit/archive/restore flows</li>
+          <li>Document upload/download/edit/delete</li>
+          <li>Dashboard access by role</li>
+          <li>Collaboration tasks/comments/files/members operations</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>12. User Guide Coverage</h2>
+        <ul>
+          <li>Login/registration/verification/2FA/password reset user journeys</li>
+          <li>Project creation and editing behavior by role</li>
+          <li>Document and confidentiality handling</li>
+          <li>Collaboration dashboard usage: tasks, comments, files, notifications, audit</li>
+          <li>Common troubleshooting for access, upload, and collaboration issues</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

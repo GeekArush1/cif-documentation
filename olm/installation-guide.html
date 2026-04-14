@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OLM - Installation Guide</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Online Learning Module</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="content-architecture.html">Content Architecture</a></li>
+        <li><a href="authentication-roles.html">Authentication and Roles</a></li>
+        <li><a href="installation-guide.html">Installation Guide</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="index.html">Online Learning Module</a> -> Installation Guide</div>
+      <div class="hero">
+        <h1>Installation Guide</h1>
+        <p>Standard Drupal recommended-project setup with config import and bootstrap theme activation.</p>
+      </div>
+      <section class="section">
+        <h2>Prerequisites</h2>
+        <ul>
+          <li>PHP 8.3+, Composer 2.x, MySQL/MariaDB, Apache/Nginx</li>
+          <li>Required PHP extensions: <code>gd</code>, <code>mbstring</code>, <code>pdo</code>, <code>xml</code>, <code>curl</code></li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>Core Setup Flow</h2>
+        <ol>
+          <li>Clone repository and run <code>composer install</code></li>
+          <li>Create database and configure <code>web/sites/default/settings.php</code></li>
+          <li>Install Drupal via Drush <code>site:install</code></li>
+          <li>Import config with <code>vendor/bin/drush config:import -y</code></li>
+          <li>Enable theme and run <code>vendor/bin/drush cache:rebuild</code></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

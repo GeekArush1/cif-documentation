@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIF Migrated Website Documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>Home</h2>
+      <ul><li><a href="../index.html">Portal Overview</a></li></ul>
+      <h2>CIF Migrated Website</h2>
+      <ul>
+        <li><a href="index.html">Documentation</a></li>
+        <li><a href="theme-system/index.html">Theme System</a></li>
+        <li><a href="theme-system/css-architecture.html">Theme System -> CSS Architecture</a></li>
+        <li><a href="theme-system/asset-libraries.html">Theme System -> Asset Libraries</a></li>
+        <li><a href="theme-system/javascript-behaviours.html">Theme System -> JavaScript Behaviours</a></li>
+      </ul>
+      <h2>Other Systems</h2>
+      <ul>
+        <li><a href="../olm/index.html">Online Learning Module</a></li>
+        <li><a href="../pmt/index.html">Project Management Tool</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="crumbs">CIF Migrated Website Documentation</div>
+      <div class="hero">
+        <h1>CIF Migrated Website Documentation</h1>
+        <p>Near 1:1 HTML conversion of the provided TeX documentation into section-based technical reference for architecture, content, theme, operations, security, and migration.</p>
+      </div>
+
+      <section class="section">
+        <h2>1. Introduction</h2>
+        <p>This documentation is prepared for developers, system administrators, and content editors managing the CIF website migrated from WordPress to Drupal 10. It covers technology stack, project structure, content architecture, theme internals, configuration, deployment, operations, and troubleshooting.</p>
+      </section>
+
+      <section class="section">
+        <h2>2. Technology Stack</h2>
+        <table>
+          <tr><th>Component</th><th>Detail</th></tr>
+          <tr><td>CMS</td><td>Drupal 10.5</td></tr>
+          <tr><td>PHP</td><td>8.1+ (8.3 recommended)</td></tr>
+          <tr><td>Database</td><td>MySQL 5.7+ / MariaDB 10.3+</td></tr>
+          <tr><td>Dependency Manager</td><td>Composer 2.x</td></tr>
+          <tr><td>CLI</td><td>Drush 13.x</td></tr>
+          <tr><td>Template Engine</td><td>Twig 3.x</td></tr>
+          <tr><td>Theme</td><td>Custom <code>cif_theme</code></td></tr>
+        </table>
+        <h3>Contributed Modules</h3>
+        <table>
+          <tr><th>Module</th><th>Version</th><th>Purpose</th></tr>
+          <tr><td>admin_toolbar</td><td>^3.6</td><td>Admin dropdown toolbar</td></tr>
+          <tr><td>bootstrap5</td><td>^4.0</td><td>Available contrib theme package</td></tr>
+          <tr><td>field_group</td><td>^4.0</td><td>Field grouping</td></tr>
+          <tr><td>metatag</td><td>^2.2</td><td>SEO tags</td></tr>
+          <tr><td>paragraphs</td><td>^1.19</td><td>Structured content composition</td></tr>
+          <tr><td>pathauto</td><td>^1.14</td><td>Alias automation</td></tr>
+          <tr><td>redirect</td><td>1.x-dev</td><td>URL redirects</td></tr>
+          <tr><td>webform</td><td>^6.2</td><td>Form builder</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>3. Project Structure</h2>
+        <p>Project follows Drupal recommended-project pattern.</p>
+        <table>
+          <tr><th>Path</th><th>Description</th></tr>
+          <tr><td><code>config/sync/</code></td><td>Exported Drupal configuration</td></tr>
+          <tr><td><code>web/modules/custom/cif_homepage/</code></td><td>Content type + migration hooks</td></tr>
+          <tr><td><code>web/modules/custom/cif_webforms/</code></td><td>Register-interest webform features</td></tr>
+          <tr><td><code>web/themes/cif_theme/</code></td><td>Active custom theme</td></tr>
+          <tr><td><code>web/sites/default/</code></td><td>Settings and runtime files</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>4. Content Architecture</h2>
+        <table>
+          <tr><th>Content Type</th><th>Machine Name</th><th>Pattern</th><th>Purpose</th></tr>
+          <tr><td>Newsletter</td><td>newsletter</td><td><code>/newsletter/[title]</code></td><td>Newsletter issues and PDFs</td></tr>
+          <tr><td>News and Stories</td><td>news_story</td><td><code>/news-stories/[title]</code></td><td>Articles and media stories</td></tr>
+          <tr><td>Archive</td><td>archive</td><td><code>/highlight/[title]</code></td><td>Historical highlights</td></tr>
+          <tr><td>Publication</td><td>publication</td><td><code>/publications/[title]</code></td><td>Report/publication pages with downloads</td></tr>
+          <tr><td>Basic Page</td><td>page</td><td>varies</td><td>Static content pages</td></tr>
+        </table>
+        <h3>Field Model</h3>
+        <ul>
+          <li>Image/PDF managed file fields + URL fallback fields for migrated WordPress assets.</li>
+          <li>Publication date field for content chronology and listing sort logic.</li>
+          <li>Excerpt field for list-card summaries in news contexts.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>5. Site Navigation and Routing</h2>
+        <h3>Main Navigation</h3>
+        <p>Top-level sections include About, CIP, CIAP, CIV, Media Centre, How to Apply, and Project Hub with nested links.</p>
+        <h3>Path Rendering Map</h3>
+        <table>
+          <tr><th>Path</th><th>Template Context</th><th>Rendered Content</th></tr>
+          <tr><td><code>/newsletter</code></td><td>newsletter_listing</td><td>all newsletters, latest first</td></tr>
+          <tr><td><code>/news-stories</code></td><td>news_listing</td><td>all stories, latest first</td></tr>
+          <tr><td><code>/highlight</code></td><td>archive_listing</td><td>archive cards</td></tr>
+          <tr><td><code>/publications</code></td><td>publication_listing</td><td>publication cards with PDF action</td></tr>
+          <tr><td><code>/media-centre</code></td><td>media_centre</td><td>aggregated latest content by type</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>6. Theme System</h2>
+        <h3>Theme Regions</h3>
+        <p><code>header</code>, <code>nav_branding</code>, <code>nav_main</code>, <code>nav_additional</code>, <code>hero</code>, <code>content</code>, <code>sidebar_first</code>, <code>sidebar_second</code>, <code>footer</code>, <code>breadcrumb</code>.</p>
+        <h3>Libraries</h3>
+        <table>
+          <tr><th>Library</th><th>Assets</th><th>Dependencies</th></tr>
+          <tr><td>global-styling</td><td><code>css/style.css</code>, <code>js/script.js</code></td><td><code>core/drupal</code>, <code>core/once</code>, <code>webform/webform.form</code></td></tr>
+          <tr><td>user-pass</td><td><code>css/user-pass.css</code></td><td>none</td></tr>
+        </table>
+        <h3>Preprocess and Helper Functions</h3>
+        <ul>
+          <li><code>cif_theme_preprocess_html</code>, <code>cif_theme_preprocess_page</code>, <code>cif_theme_preprocess_node</code>, <code>cif_theme_page_attachments_alter</code></li>
+          <li>Helper builders create newsletter/news/archive/publication/media-centre listing markup.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>7. Configuration Management</h2>
+        <table>
+          <tr><th>Action</th><th>Command</th></tr>
+          <tr><td>Export config</td><td><code>vendor/bin/drush config:export -y</code></td></tr>
+          <tr><td>Import config</td><td><code>vendor/bin/drush config:import -y</code></td></tr>
+          <tr><td>Config diff status</td><td><code>vendor/bin/drush config:status</code></td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>8. Installation and Deployment</h2>
+        <h3>Local Setup Commands</h3>
+        <table>
+          <tr><th>Step</th><th>Command</th></tr>
+          <tr><td>Clone</td><td><code>git clone &lt;repository-url&gt;</code></td></tr>
+          <tr><td>Install deps</td><td><code>composer install</code></td></tr>
+          <tr><td>DB updates</td><td><code>vendor/bin/drush updatedb -y</code></td></tr>
+          <tr><td>Cache rebuild</td><td><code>vendor/bin/drush cr</code></td></tr>
+        </table>
+        <h3>Production Deployment Sequence</h3>
+        <table>
+          <tr><th>Step</th><th>Command</th></tr>
+          <tr><td>Pull latest</td><td><code>git pull origin main</code></td></tr>
+          <tr><td>Install prod deps</td><td><code>composer install --no-dev --optimize-autoloader</code></td></tr>
+          <tr><td>Apply DB updates</td><td><code>vendor/bin/drush updatedb -y</code></td></tr>
+          <tr><td>Import config</td><td><code>vendor/bin/drush config:import -y</code></td></tr>
+          <tr><td>Clear cache</td><td><code>vendor/bin/drush cr</code></td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>9. Content Operations</h2>
+        <ul>
+          <li>Create/update newsletter/news/archive/publication entries in <code>/admin/content</code>.</li>
+          <li>Manage menus at <code>/admin/structure/menu</code>.</li>
+          <li>Manage webforms and exports at <code>/admin/structure/webform</code>.</li>
+          <li>Regenerate aliases with Pathauto Drush commands when required.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>10. Troubleshooting</h2>
+        <table>
+          <tr><th>Issue</th><th>Check/Fix</th></tr>
+          <tr><td>Stale content listings</td><td><code>vendor/bin/drush cr</code></td></tr>
+          <tr><td>Missing CSS/JS assets</td><td>validate library files and clear cache</td></tr>
+          <tr><td>Config import failure</td><td>verify sync directory and unresolved dependencies</td></tr>
+          <tr><td>Menu changes not visible</td><td>rebuild cache after menu edits</td></tr>
+          <tr><td>Alias generation issues</td><td>run Pathauto alias generation</td></tr>
+        </table>
+        <h3>Diagnostic Commands</h3>
+        <table>
+          <tr><th>Command</th><th>Purpose</th></tr>
+          <tr><td><code>vendor/bin/drush status</code></td><td>site status</td></tr>
+          <tr><td><code>vendor/bin/drush watchdog:show --count=50</code></td><td>log tail</td></tr>
+          <tr><td><code>vendor/bin/drush pm:security</code></td><td>security advisories</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>11. Security Considerations</h2>
+        <ul>
+          <li>Never commit local/production credentials.</li>
+          <li>Configure trusted host patterns and unique hash salt per environment.</li>
+          <li>Use strict file permissions and keep packages current.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>12. Migration History Summary</h2>
+        <p>Migration update hooks include creation of target content types, field transitions, URL pattern additions, migrated node conversion, fallback URL support, and alias backfills for migrated content.</p>
+      </section>
+    </main>
+  </div>
+  <script src="../scripts.js"></script>
+</body>
+</html>

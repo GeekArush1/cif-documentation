@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIF Theme System - CSS Architecture</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>CIF Docs Portal</h1>
+      <h2>CIF Migrated Website</h2>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="index.html">Theme System</a></li>
+        <li><a href="css-architecture.html">Theme System -> CSS Architecture</a></li>
+        <li><a href="asset-libraries.html">Theme System -> Asset Libraries</a></li>
+        <li><a href="javascript-behaviours.html">Theme System -> JavaScript Behaviours</a></li>
+      </ul>
+      <h2>Portal</h2>
+      <ul><li><a href="../../index.html">Home</a></li></ul>
+    </aside>
+    <main class="content">
+      <div class="crumbs"><a href="../index.html">CIF Migrated Website</a> -> <a href="index.html">Theme System</a> -> CSS Architecture</div>
+      <div class="hero">
+        <h1>CSS Architecture</h1>
+        <p>Primary stylesheet: <code>css/style.css</code>. Uses brand-driven CSS custom properties and component-centric styling blocks.</p>
+      </div>
+      <section class="section">
+        <h2>Design Tokens</h2>
+        <p>Brand variables are declared in <code>:root</code> (for example <code>--cif-orange</code>, <code>--cif-blue</code>) and reused across headers, cards, buttons, and layout containers.</p>
+      </section>
+      <section class="section">
+        <h2>Key Styled Components</h2>
+        <ul>
+          <li>Top bar and navigation bar, including sticky and compact-on-scroll states</li>
+          <li>Hero sections and carousel blocks</li>
+          <li>Media listing card grids</li>
+          <li>CTA buttons such as <code>.cif-btn-blue</code> and <code>.cif-btn-orange</code></li>
+          <li>Responsive breakpoints for mobile dropdown and stacked layouts</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../../scripts.js"></script>
+</body>
+</html>
